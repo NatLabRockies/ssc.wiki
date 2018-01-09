@@ -14,14 +14,14 @@ sudo apt-get install g++
 
 ## 1. Clone the SAM code repositories
 
-1. The source code for the LK, WEX, and SSC projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
+1. The source code for the LK, WEX, SSC, and SAM projects should go in a single parent directory. The ```git clone``` command automatically creates a directory for the repository, so you do not need to create a directory before you clone it. You may first need to install git with `sudo apt install git`.
 
 	```
 	cd sam_dev
-	for repo in lk wex ssc ; do git clone https://github.com/nrel/$repo ; done
+	for repo in lk wex ssc sam ; do git clone https://github.com/nrel/$repo ; done
 	```
 
-	**Note.** You can also download the repositories from GitHub as `.zip` files instead of cloning them. If you do that, be sure to extract them into directories named `lk`, `wex`, and `ssc`, so that the makefiles can find them.
+	**Note.** You can also download the repositories from GitHub as ```.zip``` files instead of cloning them. If you do that, be sure to extract them into directories named ```lk```, ```wex```, ```ssc```, and ```sam``` so that the makefiles can find them.
 
 2. The following packages are required and can be downloaded from ```apt-get```: ```build-essential```, ```libgtk2.0-dev```, ```libgl1-mesa-dev```, ```mesa-common-dev```, ```freeglut3-dev```, and  ```libcurl4-openssl-dev```.
    ```
@@ -35,8 +35,7 @@ sudo apt-get install g++
 2. From a terminal, unzip the file to a permanent folder like `/home/<USERNAME>/wxWidgets-3.1.0`:
 
     ```
-    bunzip2 -d wxWidgets-3.1.0.tar.bz2
-    tar xvf wxWidgets-3.1.0.tar
+    tar xvfj wxWidgets-3.1.0.tar.bz2
     ```
 
 3. Create a new folder in the wxWidgets folder you created in Step 2 so that each build can be installed to a different folder (remember to change `/path/to` to the actual path):
@@ -44,7 +43,6 @@ sudo apt-get install g++
     ```
     cd /path/to/wxWidgets-3.1.0
     mkdir release-build
-    cd release-build
     ```
 
 4. Call ```configure``` with options found in ```/sam_dev/sam/build_linux/wxconfigure_3.1.0.linux64``` (again, remember to change `/path/to` to the path to your wxWidgets-3.1.0 folder):
@@ -84,18 +82,22 @@ The current linux Makefile assumes that you are cloning googletest into the same
 
 ## 4. Set Environment Variables
 
-Environment variables store values for programs and processes on your computer. The SSC build script use three environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
+Environment variables store values for programs and processes on your computer. The SAM build script use five environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
 
 <table>
 <tr>
 <th>Name</th><th>Value (Folder Path)</th>
 </tr>
 <tr>
+<td>GTEST</td><td>/path/to/googletest/googletest/</td>
+</tr><tr>
 <td>LKDIR</td><td>/path/to/lk/</td>
 </tr><tr>
 <td>WEXDIR</td><td>/path/to/wex</td> 
 </tr><tr>
 <td>SSCDIR</td><td>/path/to/ssc</td> 
+</tr><tr>
+<td>SAMNTDIR</td><td>/path/to/SAM</td> 
 </tr></table>
 
 ### Set environment variables in your .bashrc
@@ -106,14 +108,28 @@ To conveniently set your environment variables to be set every time you open a t
 And then in the file:
 
 ```
+export GTEST=/path/to/googletest/googletest
 export LKDIR=/path/to/lk
 export WEXDIR=/path/to/wex
 export SSCDIR=/path/to/ssc
+export SAMNTDIR=/path/to/SAM
 ```
 Finally, save and close the file and:
 
 `source $HOME/.bashrc`  
 
-## 5.  Install LK, WEX and then SSC
+## 5. Install LK, WEX, SSC, then SAM
 
 1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
+
+2. For SAM, go to the `build_linux` folder, and then type:
+
+```
+make
+make package
+```
+You will be prompted for an installation folder at the end of the `make package` process.
+
+## 6. Test the Build
+
+To test the build, go to the installation folder, and type `./SAM`. Follow instructions #2 - 7 on the Mac Build page (https://github.com/NREL/SAM/wiki/Mac-Build-Instructions#test-the-build).
