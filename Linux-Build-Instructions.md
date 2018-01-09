@@ -74,7 +74,15 @@ If the build was successful, you should see:
 ```
 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/lib/wx/include/gtk2-unicode-static-3.1 -I/usr/<USERNAME>/wxWidgets-3.1.0/release-build/include/wx-3.1 -D_FILE_OFFSET_BITS=64 -DwxDEBUG_LEVEL=0 -D__WXGTK__ -pthread
 ```
-## 3. Set Environment Variables
+## 3. Install GoogleTest
+The current linux Makefile assumes that you are cloning googletest into the same directory that contains your lk, wex, ssc, and SAM folders.  This will eventually be replaced with an environment variable.
+
+1. ```git clone https://github.com/google/googletest.git```
+2. ``` cd googletest/googletest/make ```
+3. ```make```
+4. Try running ``` ./sample1_unittest ```, you should get that 6 tests pass.
+
+## 4. Set Environment Variables
 
 Environment variables store values for programs and processes on your computer. The SSC build script use three environment variables to determine where the files it needs are stored on your computer. Before building the projects, you should set the following environment variables to point to each of the project folders you created in Step 1.
 
@@ -106,6 +114,6 @@ Finally, save and close the file and:
 
 `source $HOME/.bashrc`  
 
-## 4.  Install LK, WEX and then SSC
+## 5.  Install LK, WEX and then SSC
 
 1. For LK, WEX and SSC, in that order, go to the `build_linux` folder and call `make`. A fatal error like "wx/string.h no such file or directory" might be caused by an incorrect `wx-config-3` symbolic link or a problem with the wxWidgets build.
