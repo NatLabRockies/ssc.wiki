@@ -9,7 +9,7 @@ Compute modules in SSC are a structure that contain complete functions calculati
 
 ### Compute module structure
 
-The easiest way to create a new compute module is to copy an existing compute module. `lib_windbos.cpp` provides a fairly simple example with most of the required features. In general, all compute modules have the following sections:
+The easiest way to create a new compute module is to copy and edit an existing compute module. `lib_windbos.cpp` provides a fairly simple example with most of the required features. In general, all compute modules have the following sections:
 
 - License at the top of the file
 - `#include “core.h”`
