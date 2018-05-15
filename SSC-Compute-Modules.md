@@ -4,7 +4,7 @@ Compute modules in SSC are a structure that contain complete functions calculati
 
 1. Create a new file named `cmod_compute_module_name.cpp` in the `ssc` folder of the `ssc` project (you can do this by copying, pasting, and renaming another compute module that you wish to emulate).
 2. Open the ssc project solution `ssc/build_vs2017/ssc_vs2017.sln`.
-3. Add the new compute module to the project solution. In Visual Studios, you do this by right clicking on the `ssc` project in the Solution Explorer, then selecting “Add” > “Existing Item”. Add the compute module file you just created.
+3. Add the new compute module to the project solution. In Visual Studio, you do this by right clicking on the `ssc` project in the Solution Explorer, then selecting “Add” > “Existing Item”. Add the compute module file you just created.
 4. Compute modules must be listed twice in `sscapi.cpp`, once in `extern module_entry_info` and once in `static module_entry_info *module_table[]`. Follow the formatting of the other compute modules in each list.
 
 ### Compute module structure
