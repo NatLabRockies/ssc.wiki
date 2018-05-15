@@ -24,7 +24,7 @@ The easiest way to create a new compute module is to copy and edit an existing c
         - `“*”` indicates a required variable
         - `“?”` or `“”` indicates an optional variable
         - `“?=20”` indicates an optional variable, that if a value is not supplied, will default to a value of 20
-        - `“variable_xyz=1”` indicates that the current variable is required only if `variable_xyz` is equal to 1
+        - `“variable_xyz=1”` indicates that the current variable is required only if variable_xyz is equal to 1
     - Constraints- items that are automatically parsed to provide some level of input checking. You should utilize the constraints as much as possible. Possible options for variables of type `SSC_NUMBER` include `INTEGER`, `BOOLEAN`, `POSITIVE`, `NEGATIVE`, `MIN=5`, `MAX=25`, and for variables of type `SSC_ARRAY` can specify length with `LENGTH=12`, where all numbers are specified by the writer.
 - Declaration of instance of compute_module class
 - `add_var_info` function to add the variable table to the compute module
