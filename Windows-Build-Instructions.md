@@ -8,6 +8,8 @@ If you have a different version of Visual Studio installed on your computer, you
 
 If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
+Please note that SAM is currently using Windows SDK 8.1 to support Windows 7 and Windows 10 development.  In order to download the appropriate packages with Visual Studio, please follow the instructions [here](https://github.com/NREL/ssc/wiki/Windows-SDK)
+
 ### 2. Build wxWidgets 3.1.1
 
 SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
@@ -20,7 +22,7 @@ SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows sou
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single release version to save time, for example, the Release configuration and 64-bit platform.
 
-If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu).
+If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 8.1 for the Windows SDK.
 
 If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing several folders and a handful of `.pch` files:
 
