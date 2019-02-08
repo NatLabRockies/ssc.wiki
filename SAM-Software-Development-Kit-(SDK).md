@@ -12,7 +12,7 @@ The process, using the Python SDK and PyCharm IDE as example, is:
 - Clone the SSC repo: `git clone https://github.com/NREL/ssc.git`.  
 - Checkout the `master` branch, which contains the latest released code.
 - Within Visual Studio, open the `build_vs2017.sln` solution file from your downloaded SSC project source
-- Start a project in Python containing sscd.dll from your SAM installation (i.e, `C:\SAM\2018.11.11\deploy\x64\sscd.dll`) in Debug mode and set a break point.  It is important that the DLL aligns with the source code that you've downloaded.  In this case, the `sscd.dll` within the SAM download should align with the code from the `master` branch of SSC.
+- Start a project in Python containing sscd.dll from your SAM installation (i.e, `C:\SAM\2018.11.11\deploy\x64\sscd.dll`) in Debug mode and set a break point.  It is important that the DLL aligns with the source code that you've downloaded.  In this case, the `sscd.dll` within the SAM download should align with the code from the `master` branch of SSC.  Alternatively, you can build your own custom version of SSC by following [this process](https://github.com/NREL/ssc/wiki/Windows-Build-Instructions).
 
 ![PyCharm](images/pycharm.JPG)
 
