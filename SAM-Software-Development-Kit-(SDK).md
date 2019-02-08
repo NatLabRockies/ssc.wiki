@@ -16,7 +16,7 @@ The process, using the Python SDK and PyCharm IDE as example, is:
 - Within the `build_vs2017` folder.  Go to the Debug menu and click "Attach to process"
 ![Attach to process](images/attach-to-process.jpg)
 - Set a breakpoint in the Visual Studio code for the model you are running.  At a high level, the compute module you are running through the SDK can be accessed within the `ssc` folder, and is within the `cmod_` file.  For instance, the battery compute module resides in `cmod_battery.cpp`.
-![Visual Studio Breakpoint](images/visual_studio_breakpoint.jpg)
+![Visual Studio Breakpoint](images/visual_studio_breakpoint.JPG)
 - Find the `python.exe` process and attach to it.
 ![Python process](images/python-process.jpg)
 - There may be exceptions which pop up, click to ignore all
