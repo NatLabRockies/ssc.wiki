@@ -6,11 +6,16 @@ More information about the software development kit can be found [here.](https:/
 ## Debugging with the SDK on Windows
 When using the SDK, it's possible that you will want more information about the underlying operation of the code.  Since SAM is open-source it is possible to do this by following the processes outlined [here.](https://stackoverflow.com/questions/27154325/how-to-debug-a-windows-dll-used-inside-python)
 
-The process is:
+The process, using the Python SDK and PyCharm IDE as example, is:
 
-1. Download Visual Studio Community 2017
-2. Using PyCharm as an example, start a project containing sscd.dll in Debug mode and set a break point
-3. Within Visual Studio, go to the Debug menu and click "Attach to process":
-4. Find the `python.exe` process and attach to it.
-5. There may be exceptions which pop up, click to ignore all
-6. Go back to Pycharm and 
+- Clone the SSC repo: `git clone https://github.com/NREL/ssc.git`.  
+- Download Visual Studio Community 2017  
+- Within Visual Studio, open the `build_vs2017.sln` solution file from your downloaded SSC project source
+- Start a project in Python containing sscd.dll in Debug mode and set a break point.
+![PyCharm](images/pycharm.JPG)
+- Within the `build_vs2017` folder.  Go to the Debug menu and click "Attach to process"
+- Set a breakpoint in the Visual Studio code for the model you are running.  At a high level, the compute module you are running through the SDK can be accessed within the `ssc` folder, and is within the `cmod_` file.  For instance, the battery compute module resides in `cmod_battery.cpp`.
+- Find the `python.exe` process and attach to it.
+- There may be exceptions which pop up, click to ignore all
+- Go back to Pycharm and continue the run.
+- Eventually, the breakpoint in Visual Studio should be hit, at which point you can step through.
