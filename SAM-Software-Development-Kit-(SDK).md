@@ -8,18 +8,24 @@ When using the SDK, it's possible that you will want more information about the 
 
 The process, using the Python SDK and PyCharm IDE as example, is:
 
-- Clone the SSC repo: `git clone https://github.com/NREL/ssc.git`.  
 - Download Visual Studio Community 2017  
+- Clone the SSC repo: `git clone https://github.com/NREL/ssc.git`.  
+- Checkout the `master` branch, which contains the latest released code.
 - Within Visual Studio, open the `build_vs2017.sln` solution file from your downloaded SSC project source
-- Start a project in Python containing sscd.dll in Debug mode and set a break point.
+- Start a project in Python containing sscd.dll from your SAM installation (i.e, `C:\SAM\2018.11.11\deploy\x64\sscd.dll`) in Debug mode and set a break point.  It is important that the DLL aligns with the source code that you've downloaded.  In this case, the `sscd.dll` within the SAM download should align with the code from the `master` branch of SSC.
+
 ![PyCharm](images/pycharm.JPG)
+
 - Within the `build_vs2017` folder.  Go to the Debug menu and click "Attach to process"
 ![Attach to process](images/attach-to-process.jpg)
-- Set a breakpoint in the Visual Studio code for the model you are running.  At a high level, the compute module you are running through the SDK can be accessed within the `ssc` folder, and is within the `cmod_` file.  For instance, the battery compute module resides in `cmod_battery.cpp`.
-![Visual Studio Breakpoint](images/visual_studio_breakpoint.JPG)
+
 - Find the `python.exe` process and attach to it.
 ![Python process](images/python-process.jpg)
+
 - There may be exceptions which pop up, click to ignore all
+- Set a breakpoint in the Visual Studio code for the model you are running.  At a high level, the compute module you are running through the SDK can be accessed within the `ssc` folder, and is within the `cmod_` file.  For instance, the battery compute module resides in `cmod_battery.cpp`.
+![Visual Studio Breakpoint](images/visual_studio_breakpoint.JPG)
+
 - Go back to Pycharm and continue the run.
 - Eventually, the breakpoint in Visual Studio should be hit, at which point you can step through and examine local variables, the call stack, and other information
 ![Debug information](images/local_variables.JPG)
