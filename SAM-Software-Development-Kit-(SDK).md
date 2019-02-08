@@ -14,8 +14,12 @@ The process, using the Python SDK and PyCharm IDE as example, is:
 - Start a project in Python containing sscd.dll in Debug mode and set a break point.
 ![PyCharm](images/pycharm.JPG)
 - Within the `build_vs2017` folder.  Go to the Debug menu and click "Attach to process"
+![Attach to process](images/attach-to-process.jpg)
 - Set a breakpoint in the Visual Studio code for the model you are running.  At a high level, the compute module you are running through the SDK can be accessed within the `ssc` folder, and is within the `cmod_` file.  For instance, the battery compute module resides in `cmod_battery.cpp`.
+![Visual Studio Breakpoint](images/visual_studio_breakpoint.jpg)
 - Find the `python.exe` process and attach to it.
+![Python process](images/python-process.jpg)
 - There may be exceptions which pop up, click to ignore all
 - Go back to Pycharm and continue the run.
-- Eventually, the breakpoint in Visual Studio should be hit, at which point you can step through.
+- Eventually, the breakpoint in Visual Studio should be hit, at which point you can step through and examine local variables, the call stack, and other information
+![Debug information](images/local_variables.JPG)
