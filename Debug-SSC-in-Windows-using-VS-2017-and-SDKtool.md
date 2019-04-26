@@ -9,7 +9,7 @@ The overall steps are:
 
 # Step 1: Use SAM to Generate LK for SDKtool
 
-1. Start SAM, and either create or open a file.
+1. Start SAM, and either create or open a file that uses the compute module you want to debug. For this example, we are debugging the geothermal compute module, so we will generate code from a Geothermal/No Financial Model case in SAM.
 
 2. On the Case menu, click **Generate Code**.
 
