@@ -10,6 +10,12 @@ The overall steps are:
 
 **Step 4.** Trace through the C++ code in VS 2017.
 
+Before you begin:
+
+* [Set up your computer to build SAM](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions).
+
+* [Build debug versions of LK, WEX, and SSC](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations?view=vs-2017).
+
 ## Step 1: Use SAM to generate LK for SDKtool
 
 1. Start SAM, and either create or open a file that uses the compute module you want to debug. For this example, we are debugging the geothermal compute module, so we generated code from a Geothermal/No Financial Model case in SAM.
@@ -30,7 +36,7 @@ The overall steps are:
  
 	![List of C++ files for SSC compute modules](images/vs2017-cmod-list.png) 
  
-3. [Set a breakpoint](https://docs.microsoft.com/en-us/visualstudio/debugger/using-breakpoints?view=vs-2017) in the code.
+3. [Set a breakpoint](https://tutorials.visualstudio.com/vs-get-started/debugging) in the code.
 
 4. Choose **Debug** and start the Windows debugger, which automatically starts SDKtool.
 
