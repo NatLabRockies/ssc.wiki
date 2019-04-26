@@ -2,48 +2,74 @@ The SAM Software Development Kit is a set of developer tools for interfacing wit
 
 The overall steps are:
 
-1. Use SAM to generate LK for SDKtool.
-2. Set breakpoints in VS 2017.
-3. Run the LK script in SDKtool.
-4. Trace through the C++ code in VS 2017.
+**Step 1.** Use SAM to generate LK for SDKtool.
 
-# Step 1: Use SAM to Generate LK for SDKtool
+**Step 2.** Set breakpoints in VS 2017.
+
+**Step 3.** Run the LK script in SDKtool.
+
+**Step 4.** Trace through the C++ code in VS 2017.
+
+## Step 1: Use SAM to generate LK for SDKtool
 
 1. Start SAM, and either create or open a file that uses the compute module you want to debug. For this example, we are debugging the geothermal compute module, so we generated code from a Geothermal/No Financial Model case in SAM.
 
 2. On the Case menu, click **Generate Code**.
 
+	![SAM Generate Code command on case menu](images/sam-generate-code.png)
+
 3. Choose **LK for SDKtool** and click **OK**. SAM saves an LK script file `.lk` along with several supporting files containing data for array and table inputs. The LK file name is based on the case name in SAM, which by default is “untitled.”
+
+	![Choose LK for SDKtool](images/lk-for-sdktool.png)
  
-## Step 2: Set Breakpoints in VS2017
+#### Step 2: Set breakpoints in VS2017
 
 1. Start VS 2017 and open the solution file `ssc_vs2017.sln.`
 
-2. From the Solution Explorer, expand the `ssc` list, and choose the file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
+2. From the Solution Explorer, expand the `ssc` list, and choose the compute module C++ file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
  
-3. Set a breakpoint in the code.
+	![List of C++ files for SSC compute modules](images/vs2017-cmod-list.png) 
+ 
+3. [Set a breakpoint](https://docs.microsoft.com/en-us/visualstudio/debugger/using-breakpoints?view=vs-2017) in the code.
+
+	![Set Visual Studio breakpoint](images/visual-studio-breakpoint.png)
 
 4. Choose **Debug** and start the Windows debugger, which automatically starts SDKtool.
- 
-# Step 3: Run the Compute Module in SDKtool
 
-1. When SDKtool opens, go to the Module Browser and click **Load data file** to load the SSC library. 
+	![Run Visual Studio debugger](images/vs2017-run-debug.png)
  
-2. Be sure to load the same library as the one being used by the VS 2017 debugger, in this case, `…/ssc/build_vs2017/x64/Debug/sscd.dll`.
+## Step 3: Run the LK Script in SDKtool
+
+1. When SDKtool opens, go to the Module Browser and click **Load/unload library** to load the SSC library. Be sure to load the same library as the one being used by the VS 2017 debugger, in this case, `…/ssc/build_vs2017/x64/Debug/sscd.dll`. After you load the library, you can see the library version number at the bottom of the SDKtool window.
+
+	![Load SSC library in SDKtool](images/sdktool-load-library.png)
  
-3. When the library loads, the SDKtool Module Browser displays the list of compute modules in the library. Choose the module you are debugging from the list. This module should be the same as the C++ file you chose in VS 2017 above. For this example, the `cmod_geothermal.cpp` file is for the `geothermal` compute module.
+2. When the library loads, the SDKtool Module Browser displays the list of compute modules in the library. Choose the module you are debugging from the list. This module should be the same as the C++ file you chose in VS 2017 above. For this example, the `cmod_geothermal.cpp` file is for the `geothermal` compute module.
+
+	![List of compute modules in SDKtool module browser](images/sdktool-compute-modules.png)
+
+3. In the Script Editor, open the LK file you created from SAM’s Code Generator in Step 1 above.
+
+	![Open LK file in SDKtool script editor](images/sdktool-open-script.png)
  
-4. In the Script Editor, open the LK file you created from SAM’s Code Generator in Step 1 above.
+4. Click **Run**.
+
+	![Run LK script in SDKtool](images/sdktool-run-script.png)
  
-5. Click **Run**.
- 
-# Step 4: Trace through C++ in VS 2017
+## Step 4: Trace through C++ in VS 2017
 
 1. If you set a breakpoint in Step 2 above, the VS 2017 window will appear. Use your mouse to hover over any variable in the code to see its current value.
 
-2. For other debugging tools, right-click a line in the code…
+	![Display variable value in Visual Studio](images/vs2017-variable-value.png)
+
+2. For other debugging tools, right-click a line in the code, 
+
+	![Visual Studio debugging tools](images/vs2017-debug-tools.png)
  
-… or use the buttons in the toolbar:
+	or use the buttons in the toolbar.
+
+	![Visual Studio debugging toolbar](images/vs2017-debug-toolbar.png)
  
 3. To end the debugging session, close SDKtool or click **Stop** in VS2017.
 
+	![Stop the Visual Studio debugging session](images/vs2017-stop-debug.png)
