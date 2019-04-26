@@ -1,6 +1,6 @@
 The SAM Software Development Kit is a set of developer tools for interfacing with SSC. The SAM SDK comes with an application called SDKtool that you can use to explore SSC compute modules and write test programs in its built-in LK scripting language. These instructions explain how to use LK in SDKtool with Microsoft Visual Studio 2017 Community (VS 2017) to debug the SSC C++ code.
 
-The overall steps are:
+### Overall steps:
 
 **Step 1.** Use SAM to generate LK for SDKtool.
 
@@ -10,7 +10,7 @@ The overall steps are:
 
 **Step 4.** Trace through the C++ code in VS 2017.
 
-Before you begin:
+### Before you begin:
 
 * [Set up your computer to build SAM](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions).
 
