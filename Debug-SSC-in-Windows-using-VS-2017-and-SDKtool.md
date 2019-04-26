@@ -18,7 +18,7 @@ The overall steps are:
 
 	![SAM Generate Code command on case menu](images/sam-generate-code.png)
 
-3. Choose **LK for SDKtool** and click **OK**. SAM saves an LK script file `.lk` along with several supporting files. We will work with the LK file. The LK file name is the same as the case name, which by default is “untitled.”
+3. Choose **LK for SDKtool** and click **OK**. SAM saves an LK script file `.lk` along with several supporting files. The LK file name is the same as the case name, which by default is “untitled.”
 
 	![Choose LK for SDKtool](images/lk-for-sdktool.png)
  
