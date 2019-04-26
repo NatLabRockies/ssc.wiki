@@ -18,10 +18,13 @@ The overall steps are:
 3. Choose **LK for SDKtool** and click **OK**. SAM will save an LK script file `.lk` along with several supporting files containing data for array and table inputs. The LK file name is based on the case name in SAM, which by default is “untitled.”
  
 ## Step 2: Set Breakpoints in VS2017
+
 1. Start VS 2017 and open the solution file `ssc_vs2017.sln.`
+
 2. From the Solution Explorer, expand the `ssc` list, and choose the file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
  
 3. Set a breakpoint in the code.
+
 4. Choose **Debug** and start the Windows debugger, which will automatically start SDKtool.
  
 # Step 3: Run the Compute Module in SDKtool
@@ -35,7 +38,7 @@ The overall steps are:
  
 5. Click **Run**.
  
-Step 4: Trace through C++ in VS 2017
+# Step 4: Trace through C++ in VS 2017
 
 1. If you set a breakpoint in Step 2 above, the VS 2017 window will appear. Use your mouse to hover over any variable in the code to see its current value.
  
@@ -44,4 +47,4 @@ Step 4: Trace through C++ in VS 2017
 … or use the buttons in the toolbar:
  
 3. To end the debugging session, close SDKtool or click **Stop** in VS2017.
- 
+
