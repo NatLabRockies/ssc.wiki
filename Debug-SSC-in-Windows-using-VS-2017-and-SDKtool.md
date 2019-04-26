@@ -32,8 +32,6 @@ The overall steps are:
  
 3. [Set a breakpoint](https://docs.microsoft.com/en-us/visualstudio/debugger/using-breakpoints?view=vs-2017) in the code.
 
-	![Set Visual Studio breakpoint](images/visual-studio-breakpoint.png)
-
 4. Choose **Debug** and start the Windows debugger, which automatically starts SDKtool.
 
 	![Run Visual Studio debugger](images/vs2017-run-debug.png)
