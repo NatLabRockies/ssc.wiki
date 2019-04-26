@@ -1,4 +1,4 @@
-The [SAM Software Development Kit](https://sam.nrel.gov/sdk) is a set of developer tools for interfacing with SSC. The SAM SDK comes with an application called SDKtool that you can use to explore SSC compute modules and write test programs in its built-in LK scripting language. It is described in the SSC Guide, which you can download from the [https://sam.nrel.gov/sdk](SAM SDK web page).
+The [SAM Software Development Kit](https://sam.nrel.gov/sdk) is a set of developer tools for interfacing with SSC. The SAM SDK comes with an application called SDKtool that you can use to explore SSC compute modules and write test programs in its built-in LK scripting language. It is described in the SSC Guide, which you can download from the [SAM SDK web page](https://sam.nrel.gov/sdk).
 
 The following instructions explain how to use SAM, SDKtool, and Microsoft Visual Studio 2017 Community (VS 2017) to debug the SSC C++ code in Windows.
 
