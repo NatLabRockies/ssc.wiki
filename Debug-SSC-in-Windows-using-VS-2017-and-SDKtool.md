@@ -28,7 +28,7 @@ Before you begin:
 
 	![Choose LK for SDKtool](images/lk-for-sdktool.png)
  
-#### Step 2: Set breakpoints in VS2017
+## Step 2: Set breakpoints in VS2017
 
 1. Start VS 2017 and open the solution file `ssc_vs2017.sln,` for example `.../ssc/build_vs2017/ssc_vs2017.sln`.
 
