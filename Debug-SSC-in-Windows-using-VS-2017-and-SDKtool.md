@@ -14,7 +14,7 @@ The SAM Software Development Kit is a set of developer tools for interfacing wit
 
 * [Set up your computer to build SAM](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions).
 
-* [Build debug versions of LK, WEX, and SSC](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations?view=vs-2017).
+* [Build debug versions of LK, WEX, and SSC](https://docs.microsoft.com/en-us/visualstudio/debugger/how-to-set-debug-and-release-configurations?view=vs-2017), in that order.
 
 ## Step 1: Use SAM to generate LK for SDKtool
 
