@@ -32,7 +32,7 @@ The SAM Software Development Kit is a set of developer tools for interfacing wit
 
 1. Start VS 2017 and open the solution file `ssc_vs2017.sln,` for example `.../ssc/build_vs2017/ssc_vs2017.sln`.
 
-2. From the Solution Explorer, expand the `ssc` list, and choose the compute module C++ file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
+2. Open the C++ file for the compute module to debug. You can do this from the Solution Explorer, by expanding the `ssc` list, and choosing the file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
  
 	![List of C++ files for SSC compute modules](images/vs2017-cmod-list.png) 
  
