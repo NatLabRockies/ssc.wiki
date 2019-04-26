@@ -1,4 +1,6 @@
-The SAM Software Development Kit is a set of developer tools for interfacing with SSC. The SAM SDK comes with an application called SDKtool that you can use to explore SSC compute modules and write test programs in its built-in LK scripting language. These instructions explain how to use LK in SDKtool with Microsoft Visual Studio 2017 Community (VS 2017) to debug the SSC C++ code.
+The [https://sam.nrel.gov/sdk](SAM Software Development Kit) is a set of developer tools for interfacing with SSC. The SAM SDK comes with an application called SDKtool that you can use to explore SSC compute modules and write test programs in its built-in LK scripting language. It is described in the SSC Guide, which you can download from the [https://sam.nrel.gov/sdk](SAM SDK web page).
+
+The following instructions explain how to use SAM, SDKtool, and Microsoft Visual Studio 2017 Community (VS 2017) to debug the SSC C++ code in Windows.
 
 ### Overall steps:
 
@@ -11,6 +13,8 @@ The SAM Software Development Kit is a set of developer tools for interfacing wit
 **Step 4.** Trace through the C++ code in VS 2017.
 
 ### Before you begin:
+
+* [Download](https://sam.nrel.gov/download) and install the latest version of the SAM desktop application.
 
 * [Set up your computer to build SAM](https://github.com/NREL/SAM/wiki/Windows-Build-Instructions).
 
@@ -44,15 +48,11 @@ The SAM Software Development Kit is a set of developer tools for interfacing wit
  
 ## Step 3: Run the LK Script in SDKtool
 
-1. When SDKtool opens, go to the Module Browser and click **Load/unload library** to load the SSC debug library `sscd.dll`, for example `…/ssc/build_vs2017/x64/Debug/sscd.dll`. Be sure to load the same library as the one being used by the VS 2017 debugger. After you load the library, you can see the library path and version number at the bottom of the SDKtool window.
+1. When SDKtool opens, click **Choose SSC library** to load the SSC debug library `sscd.dll`, for example `…/ssc/build_vs2017/x64/Debug/sscd.dll`. Be sure to load the same library as the one being used by the VS 2017 debugger. After you load the library, you can see the library path and version number at the bottom of the SDKtool window.
 
 	![Load SSC library in SDKtool](images/sdktool-load-library.png)
  
-2. When the library loads, the SDKtool Module Browser displays the list of compute modules in the library. Choose the module you are debugging from the list. This module should be the same as the C++ file you chose in VS 2017 above. For this example, the `cmod_geothermal.cpp` file is for the `geothermal` compute module.
-
-	![List of compute modules in SDKtool module browser](images/sdktool-compute-modules.png)
-
-3. In the Script Editor, open the LK file you created from SAM’s Code Generator in Step 1 above.
+3. In the SDKtool Script Editor, open the LK file you created from SAM’s Code Generator in Step 1 above.
 
 	![Open LK file in SDKtool script editor](images/sdktool-open-script.png)
  
