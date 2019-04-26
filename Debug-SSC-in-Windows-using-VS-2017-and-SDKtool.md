@@ -9,13 +9,11 @@ The overall steps are:
 
 # Step 1: Use SAM to Generate LK for SDKtool
 
-1. Start SAM, and either create or open a file that uses the compute module you want to debug. For this example, we are debugging the geothermal compute module, so we will generate code from a Geothermal/No Financial Model case in SAM.
+1. Start SAM, and either create or open a file that uses the compute module you want to debug. For this example, we are debugging the geothermal compute module, so we generated code from a Geothermal/No Financial Model case in SAM.
 
 2. On the Case menu, click **Generate Code**.
 
-
-
-3. Choose **LK for SDKtool** and click **OK**. SAM will save an LK script file `.lk` along with several supporting files containing data for array and table inputs. The LK file name is based on the case name in SAM, which by default is “untitled.”
+3. Choose **LK for SDKtool** and click **OK**. SAM saves an LK script file `.lk` along with several supporting files containing data for array and table inputs. The LK file name is based on the case name in SAM, which by default is “untitled.”
  
 ## Step 2: Set Breakpoints in VS2017
 
@@ -25,9 +23,10 @@ The overall steps are:
  
 3. Set a breakpoint in the code.
 
-4. Choose **Debug** and start the Windows debugger, which will automatically start SDKtool.
+4. Choose **Debug** and start the Windows debugger, which automatically starts SDKtool.
  
 # Step 3: Run the Compute Module in SDKtool
+
 1. When SDKtool opens, go to the Module Browser and click **Load data file** to load the SSC library. 
  
 2. Be sure to load the same library as the one being used by the VS 2017 debugger, in this case, `…/ssc/build_vs2017/x64/Debug/sscd.dll`.
@@ -41,7 +40,7 @@ The overall steps are:
 # Step 4: Trace through C++ in VS 2017
 
 1. If you set a breakpoint in Step 2 above, the VS 2017 window will appear. Use your mouse to hover over any variable in the code to see its current value.
- 
+
 2. For other debugging tools, right-click a line in the code…
  
 … or use the buttons in the toolbar:
