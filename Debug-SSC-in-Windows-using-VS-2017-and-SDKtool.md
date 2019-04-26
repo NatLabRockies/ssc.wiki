@@ -24,7 +24,7 @@ The overall steps are:
  
 #### Step 2: Set breakpoints in VS2017
 
-1. Start VS 2017 and open the solution file `ssc_vs2017.sln.`
+1. Start VS 2017 and open the solution file `ssc_vs2017.sln,` for example `.../ssc/build_vs2017/ssc_vs2017.sln`.
 
 2. From the Solution Explorer, expand the `ssc` list, and choose the compute module C++ file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
  
@@ -40,7 +40,7 @@ The overall steps are:
  
 ## Step 3: Run the LK Script in SDKtool
 
-1. When SDKtool opens, go to the Module Browser and click **Load/unload library** to load the SSC library. Be sure to load the same library as the one being used by the VS 2017 debugger, in this case, `…/ssc/build_vs2017/x64/Debug/sscd.dll`. After you load the library, you can see the library version number at the bottom of the SDKtool window.
+1. When SDKtool opens, go to the Module Browser and click **Load/unload library** to load the SSC debug library `sscd.dll`, for example `…/ssc/build_vs2017/x64/Debug/sscd.dll`. Be sure to load the same library as the one being used by the VS 2017 debugger. After you load the library, you can see the library path and version number at the bottom of the SDKtool window.
 
 	![Load SSC library in SDKtool](images/sdktool-load-library.png)
  
