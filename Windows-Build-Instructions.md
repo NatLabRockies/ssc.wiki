@@ -1,14 +1,24 @@
 # SAM Build Instructions for Windows
 
+Requirements:
+- **Microsoft Visual Studio Community 2017** (VS 2017)
+- **CMake**
+
 These instructions are for building SAM for Windows with **Microsoft Visual Studio Community 2017** (VS 2017) from the C++ source code.
 
-### 1. Install Visual Studio Community 2017
+### 1. Install Requirements
+
+#### Visual Studio Community 2017
 
 If you have a different version of Visual Studio installed on your computer, you can install and run VS 2017 side-by-side with the other version.
 
 If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
-Please note that SAM is currently using Windows SDK 8.1 to support Windows 7 and Windows 10 development.  In order to download the appropriate packages with Visual Studio, please follow the instructions [here](https://github.com/NREL/ssc/wiki/Windows-SDK)
+Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [Windows SDK](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
+
+#### CMake
+
+Make sure to select “Add CMake to the System Path for …”. Otherwise the path to cmake.exe looks be to “C:\Program Files\CMake\bin”, add this to Environment Variables -> PATH.
 
 ### 2. Build wxWidgets 3.1.1
 
@@ -22,7 +32,7 @@ SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows sou
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single release version to save time, for example, the Release configuration and 64-bit platform.
 
-If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu) and select version 8.1 for the Windows SDK.
+If a build fails, you may need to "retarget" the solution by right-clicking the solution name in the Solution Explorer and choosing **Retarget solution** from the shortcut menu (or from the Project menu).
 
 If the builds succeed, you should see one or all of the following folders in the `wxWidgets-3.1.1/build/msw` folder, each containing several folders and a handful of `.pch` files:
 
@@ -39,21 +49,21 @@ SAM's repositories contain dependencies on the Google Test framework [Google Tes
 
 1. Clone Google Test: ```git clone https://github.com/google/googletest.git```
 
-2. Start VS 2017.
+2. In a new cmd.exe prompt, browse to the googletest folder: `cd ../googletest`
 
-3. Open the `googletest/googletest/msvc/2010/gtest-md.sln` Visual Studio Solution file from the folder where you cloned Google Test. Accept any upgrades that Visual Studio does to the project.
+3. Create and go to a build directory: `mkdir build`, then `cd build`
 
-3. Build Debug and Release configurations for both 32-bit and 64-bit platforms: In the VS 2017 toolbar, choose the configuration and platform, and then either press the F7 key, or choose **Build Solution** from the Build menu.
+4. Run CMake to produce Visual Studio project files: `cmake -DCMAKE_SYSTEM_VERSION=8.1 -Dgtest_force_shared_crt=ON ..`
+
+5. Open the .sln file in the build directory, build the Debug & Release configurations.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
-If the builds succeed, you should see one or all of the following folders in the `googletest/googletest/msvc/2010/gtest-md` folder, each containing a `gtest.lib` and other build outputs:
+If the builds succeed, you should see one or all of the following folders in the `googletest/build/lib` folder, each containing a `gtest.lib` and other build outputs:
 
 ```
-Win32-Debug
-Win32-Release
-x64-Debug
-x64-Release
+Release
+Debug
 ```
 
 ### 4. Clone or Download the Code Repositories
@@ -66,6 +76,8 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/wex]]
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
+
+The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
 
 For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called `sam_dev`. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
