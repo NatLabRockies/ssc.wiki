@@ -18,7 +18,11 @@ Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support 
 
 #### CMake
 
-Make sure to select “Add CMake to the System Path for …”. Otherwise the path to cmake.exe looks be to “C:\Program Files\CMake\bin”, add this to Environment Variables -> PATH.
+Download CMake from [[https://cmake.org/download/]]. Choose the appropriate platform and download the installer under "Binary Distributions".
+
+When you run the installer, make sure to select either “Add CMake to the System Path for all users" or "Add CMake to the System Path for the current user" as appropriate. 
+
+Create an environment variable called PATH that points to “C:\Program Files\CMake\bin\” (or the bin folder inside CMake where you installed the program). See Step 6 for instructions on adding environment variables.
 
 ### 2. Build wxWidgets 3.1.1
 
@@ -51,11 +55,11 @@ SAM's repositories contain dependencies on the Google Test framework [Google Tes
 
 2. In a new cmd.exe prompt, browse to the googletest folder: `cd ../googletest`
 
-3. Create and go to a build directory: `mkdir build`, then `cd build`
+3. Create and go to a build directory using `mkdir build`, then `cd build`.
 
-4. Run CMake to produce Visual Studio project files: `cmake -DCMAKE_GENERATOR_PLATFORM=x64 -DCMAKE_SYSTEM_VERSION=8.1 -Dgtest_force_shared_crt=ON ..`
+4. Use the following single command to run CMake to produce Visual Studio project files: `cmake -DCMAKE_GENERATOR_PLATFORM=x64 -DCMAKE_SYSTEM_VERSION=8.1 -Dgtest_force_shared_crt=ON ..`  Be sure to include the space and two periods at the end of the command.
 
-5. Open the .sln file in the build directory, build the Debug & Release configurations.
+5. Navigate to `googletest\build` and open `googletest-distribution.sln`. Build the Debug & Release configurations.
 
 **Note.** If you only plan to build SAM for one platform, and do not plan to use Visual Studio for debugging, then you can just build a single version to save time, for example, the Release configuration and 64-bit platform.
 
@@ -77,7 +81,7 @@ The repositories required to build SAM are:
 - [[https://github.com/nrel/ssc]]
 - [[https://github.com/nrel/sam]]
 
-The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
+The latest code is in the `Develop` branch of each repository. If you are contributing code, you should work with this branch. To build a specific released version of SAM, you can check out a tag for that version. See [List of Tags for SAM Versions](https://github.com/NREL/SAM/wiki/List-of-Tags-for-SAM-Versions) for a list of tags for different versions of SAM, SSC, WEX and LK. 
 
 For these instructions, we put those four repositories in separate folders named, `lk`, `wex`, `ssc`, and `sam` in a single parent folder called `sam_dev`. The build tools use the enviroment variables we set in the next step to find these folders, so you can organize them differently if you want. Be sure that you have both read and write permissions to the folders you use.
 
