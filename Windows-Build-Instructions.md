@@ -22,9 +22,7 @@ SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support buildi
 
 Download CMake from [[https://cmake.org/download/]]. Choose the appropriate platform and download the installer under "Binary Distributions".
 
-When you run the installer, make sure to select either “Add CMake to the System Path for all users" or "Add CMake to the System Path for the current user" as appropriate. 
-
-Create an environment variable called PATH that points to “C:\Program Files\CMake\bin\” (or the bin folder inside CMake where you installed the program). See Step 6 for instructions on adding environment variables.
+When you run the installer, choose either “Add CMake to the System Path for all users" or "Add CMake to the System Path for the current user" as appropriate. Alternatively, you can manually add  `C:\Program Files\CMake\bin\` (or the bin folder inside CMake where you installed the program) to the `Path` variable as described in the Step 5 instructions on adding environment variables below.
 
 ### 2. Build wxWidgets 3.1.1
 
