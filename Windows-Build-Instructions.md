@@ -14,9 +14,9 @@ If you have a different version of Visual Studio installed on your computer, you
 
 If you do not have VS 2017 installed on your computer, you can download it from  [[https://www.visualstudio.com/downloads/]]. Using VS 2017 requires a free Microsoft account, which you will be prompted to create or enter when you first start the program.
 
-> **Note.** SAM requires the Windows 8.1 SDK, which is only available with VS 2017. Until we update this dependency, it will not be possible to build SAM with Visual Studio 2019. You can download the 2017 version at [[https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes]].
+SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [Windows SDK](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
 
-Note, SAM requires Windows 8.1 SDK and Windows CRT Runtime libraries to support building on Windows 7 platforms.  These components can be installed while installing Visual Studio 2017 or after installing.  Please see [Windows SDK](https://github.com/NREL/ssc/wiki/Windows-SDK) for instructions.
+> **Note.** Because of the Windows 8.1 SDK dependency, it is not possible to build SAM with Visual Studio 2019. The 2017 version is available at [[https://docs.microsoft.com/en-us/visualstudio/releasenotes/vs2017-relnotes]].
 
 #### CMake
 
