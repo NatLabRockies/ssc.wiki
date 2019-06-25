@@ -28,7 +28,7 @@ When you run the installer, choose either “Add CMake to the System Path for al
 
 ### 2. Build wxWidgets 3.1.1
 
-SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]].
+SAM's user interface uses wxWidgets 3.1.1. You will need to download Windows source code (as either a ZIP or 7Z file) for Version 3.1.1 from [[https://www.wxwidgets.org/downloads/]]. The 3.1.1 version is available from [[https://github.com/wxWidgets/wxWidgets/releases/tag/v3.1.1]].
 
 1. Start VS 2017.
 
