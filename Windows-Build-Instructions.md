@@ -6,6 +6,8 @@ Requirements:
 
 These instructions are for building SAM for Windows with **Microsoft Visual Studio Community 2017** (VS 2017) from the C++ source code.
 
+If you want to synchronize your code repositories with the NREL repositories on GitHub, you will need to download and install Git from [[https://git-scm.com/download/win]].
+
 ### 1. Install Requirements
 
 #### Visual Studio Community 2017
