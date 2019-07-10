@@ -36,13 +36,15 @@ The following instructions explain how to use SAM, SDKtool, and Microsoft Visual
 
 1. Start VS 2017 and open the solution file `ssc_vs2017.sln,` for example `.../ssc/build_vs2017/ssc_vs2017.sln`.
 
+2. Set `sdktool` as the start-up project: Right-click **sdktool** in the Solution Explorer and click **Set as StartUp Project**.
+
 2. Open the C++ file for the compute module to debug. You can do this from the Solution Explorer, by expanding the `ssc` list, and choosing the file to debug. Compute module names are preceded by `cmod_`. For this example, to debug the geothermal compute module, we chose the `cmod_geothermal.cpp` file.
  
 	![List of C++ files for SSC compute modules](images/vs2017-cmod-list.png) 
  
 3. [Set a breakpoint](https://tutorials.visualstudio.com/vs-get-started/debugging) in the code.
 
-4. Choose **Debug** and start the Windows debugger, which automatically starts SDKtool.
+4. Choose **Debug** and start the Windows debugger, which should run `/build_vs2017/x64/Debug/sdktool.exe`.
 
 	![Run Visual Studio debugger](images/vs2017-run-debug.png)
  
