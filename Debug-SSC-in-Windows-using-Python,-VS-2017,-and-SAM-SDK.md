@@ -19,7 +19,7 @@ The process, using the Python SDK and PyCharm IDE as example, is:
 - Within the `build_vs2017` folder.  Go to the Debug menu and click "Attach to process"
 ![Attach to process](images/attach-to-process.jpg)
 
-- Find the `python.exe` process and attach to it.
+- Find the `python.exe` process and attach to it. Ensure that 'Native' code is selected above that.
 ![Python process](images/python-process.jpg)
 
 - There may be exceptions which pop up, click to ignore all
