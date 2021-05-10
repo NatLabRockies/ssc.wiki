@@ -1,12 +1,18 @@
-Compute modules in SSC are a structure that contain complete functions calculating large sections of a model in SAM. They serve as the main access points from external applications, including the SAM user interface and the SAM SDK. . For example, each technology model and financial model has its own compute module. Cost models may also have their own compute module. If you’re unsure whether your function should be a new compute module or not, please contact the SAM team.
+Compute modules in SSC are a structure that contain complete functions calculating large sections of a model in SAM. They serve as the main access points from external applications, including the SAM user interface and the SAM SDK. For example, each technology model and financial model has its own compute module. Cost models may also have their own compute module. If you’re unsure whether your function should be a new compute module or not, please contact the SAM team.
 
-### Adding a new compute module to ssc
+### Adding a new compute module to SSC
 
 1. Create a new file named `cmod_compute_module_name.cpp` in the `ssc` folder of the `ssc` project (you can do this by copying, pasting, and renaming another compute module that you wish to emulate).
-2. Add the compute module to the projects for all three platforms:
-    1. Windows: Open the ssc project solution `ssc/build_vs2017/ssc_vs2017.sln` and add the new compute module to the project solution. In Visual Studio, you do this by right clicking on the `ssc` project in the Solution Explorer, then selecting “Add” > “Existing Item”. Add the compute module file you just created.
-    2. Linux: open the file `ssc/build_linux/Makefile-ssc` in a text editor. Add the new compute module in the `OBJECTS` list. Follow the formatting of the other entries.
-    3. Mac: open the file `ssc/build_osx/Makefile-ssc` in a text editor. Add the new compute module in the `OBJECTS` list. Follow the formatting of the other entries.1. 
+2. Add the compute module to the list of source files in [ssc/ssc/CMakeLists.txt](https://github.com/NREL/ssc/blob/develop/ssc/CMakeLists.txt). Then reload your project:
+    1. Visual Studio: Re-run the CMake command from the build directory, per [build instructions](https://github.com/NREL/sam/wiki/Windows-Build-Instructions#7-run-cmake-to-generate-sam-vs-2019-project-files).
+        ```
+        cmake -G "Visual Studio 16 2019" -DCMAKE_CONFIGURATION_TYPES="Debug;Release" -DCMAKE_SYSTEM_VERSION=10.0 -DSAMAPI_EXPORT=1 .. 
+        ```
+    2. CMake on Unix: Re-run the CMake command from the build directory, per build instructions for [Mac](https://github.com/NREL/sam/wiki/Mac-Build-Instructions) and [Linux](https://github.com/NREL/sam/wiki/Linux-Build-Instructions#5-install-lk-wex-ssc-then-sam):
+        ```
+        cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
+        ```
+    3. Clion and other CMake-integrated IDEs: Reloading the CMakeLists.txt will update the project 
 3. Compute modules must be listed twice in `ssc/sscapi.cpp`, once in `extern module_entry_info` and once in `static module_entry_info *module_table[]`. Follow the formatting of the other compute modules in each list.
 
 ### Compute module structure
