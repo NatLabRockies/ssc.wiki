@@ -14,6 +14,7 @@ Compute modules in SSC are a structure that contain complete functions calculati
         ```
     3. Clion and other CMake-integrated IDEs: Reloading the CMakeLists.txt will update the project 
 3. Compute modules must be listed twice in `ssc/sscapi.cpp`, once in `extern module_entry_info` and once in `static module_entry_info *module_table[]`. Follow the formatting of the other compute modules in each list.
+4. Follow the instructions at https://github.com/NREL/SAM/wiki/Compute-modules-in-SAM as needed.
 
 ### Compute module structure
 
