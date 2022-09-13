@@ -13,8 +13,18 @@ Compute modules in SSC are a structure that contain complete functions calculati
         cmake .. -DCMAKE_BUILD_TYPE=<Debug;Release>
         ```
     3. Clion and other CMake-integrated IDEs: Reloading the CMakeLists.txt will update the project 
+
 3. Compute modules must be listed twice in `ssc/sscapi.cpp`, once in `extern module_entry_info` and once in `static module_entry_info *module_table[]`. Follow the formatting of the other compute modules in each list.
-4. Follow the instructions at https://github.com/NREL/SAM/wiki/Compute-modules-in-SAM as needed.
+
+4. Add a Module description to [builder_PySAM.cpp::module_doc](https://github.com/NREL/SAM/blob/4edc300fa48f61797ac30074819594b087790524/api/api_autogen/builder_PySAM.cpp#L36)
+
+    The compute module name needs to be reformatted by removing "cmod", removing underscores and capitalizing each letter that followed an underscore: "cmod_xx_yy" becomes "XxYy". The description should provide a high level way of distinguishing this compute module.
+
+5. Identify the config name with the compute module in [data_structures.h::config_to_cmod_name](https://github.com/NREL/SAM/blob/4edc300fa48f61797ac30074819594b087790524/api/api_autogen/data_structures.h#L159)
+
+    The first entry is the config name with the spaces removed, and the second entry is the reformatted compute module name from step one (e.g. XxYy).
+
+6. Follow the instructions at https://github.com/NREL/SAM/wiki/Compute-modules-in-SAM as needed.
 
 ### Compute module structure
 
