@@ -30,7 +30,7 @@ Compute modules in SSC are a structure that contain complete functions calculati
 
 Places where the compute module object shows up includes:
  1. [sscapi](https://github.com/NREL/ssc/blob/patch/ssc/sscapi.h)
- 2. [ssc_equations](https://github.com/NREL/ssc/blob/patch/ssc/ssc_equations.h
+ 2. [ssc_equations](https://github.com/NREL/ssc/blob/patch/ssc/ssc_equations.h)
  3. [config_to_cmod_name](https://github.com/NREL/SAM/blob/develop/api/api_autogen/data_structures.h#L170)
  4. [module_doc](https://github.com/NREL/SAM/blob/develop/api/api_autogen/builder_PySAM.cpp#L47)
 
