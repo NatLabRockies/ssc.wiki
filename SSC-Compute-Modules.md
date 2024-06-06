@@ -26,6 +26,14 @@ Compute modules in SSC are a structure that contain complete functions calculati
 
 6. Follow the instructions at https://github.com/NREL/SAM/wiki/Compute-modules-in-SAM as needed.
 
+### Renaming Compute modules
+
+Places where the compute module object shows up includes:
+ 1. [sscapi](https://github.com/NREL/ssc/blob/patch/ssc/sscapi.h)
+ 2. [ssc_equations](https://github.com/NREL/ssc/blob/patch/ssc/ssc_equations.h
+ 3. [config_to_cmod_name](https://github.com/NREL/SAM/blob/develop/api/api_autogen/data_structures.h#L170)
+ 4. [module_doc](https://github.com/NREL/SAM/blob/develop/api/api_autogen/builder_PySAM.cpp#L47)
+
 ### Compute module structure
 
 The easiest way to create a new compute module is to copy and edit an existing compute module. `lib_windbos.cpp` provides a fairly simple example with most of the required features. In general, all compute modules have the following sections:
